@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b2eulld2iru64"]
+
+[node name="Version" type="HBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="FileName" type="Button" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "File"
+
+[node name="Version" type="MenuButton" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "View"
+
+[node name="Data" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Platform" type="Button" parent="Data"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Build" type="Button" parent="Data"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "
+"
+
+[node name="Path" type="Button" parent="Data"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Path"

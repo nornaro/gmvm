@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2k4ykjdp5lye"]
+
+[ext_resource type="Texture2D" uid="uid://cvh82gris0gdp" path="res://icon.svg" id="1_tou82"]
+[ext_resource type="Script" uid="uid://c3dfmlwvyu2mr" path="res://select.gd" id="2_udjck"]
+
+[sub_resource type="Theme" id="Theme_uchyk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fbet"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.49019608, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbped"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.49019608, 0, 0, 1)
+border_blend = true
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62e2m"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.78431374, 0.49019608, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtu10"]
+bg_color = Color(0.19607843, 0.19607843, 0, 0.28627452)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.78431374, 0.78431374, 0, 1)
+border_blend = true
+
+[node name="Project" type="Control"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Icon" type="TextureRect" parent="Buttons"]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("1_tou82")
+expand_mode = 1
+
+[node name="Name" type="Button" parent="Buttons"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+button_mask = 0
+text = "fscdfscvdvsdvsdfvdss"
+flat = true
+
+[node name="Vesion" type="MenuButton" parent="Buttons"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "asdasdas"
+
+[node name="Settings" type="HBoxContainer" parent="Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Path" type="Button" parent="Buttons/Settings"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Path"
+
+[node name="Button2" type="Button" parent="Buttons/Settings"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button3" type="Button" parent="Buttons/Settings"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="Buttons/Settings"]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="Select" type="Button" parent="." groups=["Select"]]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme = SubResource("Theme_uchyk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0fbet")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kbped")
+theme_override_styles/hover = SubResource("StyleBoxFlat_62e2m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qtu10")
+toggle_mode = true
+script = ExtResource("2_udjck")

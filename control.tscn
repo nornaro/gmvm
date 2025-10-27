@@ -1,0 +1,324 @@
+[gd_scene load_steps=4 format=3 uid="uid://opgcksfrxrom"]
+
+[ext_resource type="PackedScene" uid="uid://b2k4ykjdp5lye" path="res://project.tscn" id="1_62e2m"]
+[ext_resource type="PackedScene" uid="uid://b2eulld2iru64" path="res://version.tscn" id="2_qtu10"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4bf"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ee4bf")
+
+[node name="All" type="VBoxContainer" parent="."]
+self_modulate = Color(0.18359044, 0.18359044, 0.18359044, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="MenuBar" type="HBoxContainer" parent="All"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Button" type="Button" parent="All/MenuBar"]
+layout_mode = 2
+text = "File"
+
+[node name="Button2" type="Button" parent="All/MenuBar"]
+layout_mode = 2
+text = "View"
+
+[node name="Button3" type="Button" parent="All/MenuBar"]
+layout_mode = 2
+text = "Settings"
+
+[node name="TitleBarE" type="HBoxContainer" parent="All"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Button" type="Button" parent="All/TitleBarE"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = " "
+
+[node name="TitleBar" type="HBoxContainer" parent="All"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Button" type="Button" parent="All/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Project"
+
+[node name="Button2" type="Button" parent="All/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Version"
+
+[node name="Button3" type="Button" parent="All/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Manage"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="All"]
+show_behind_parent = true
+top_level = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MainWindow" type="GridContainer" parent="All/ScrollContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/v_separation = 8
+
+[node name="Project" parent="All/ScrollContainer/MainWindow" instance=ExtResource("1_62e2m")]
+layout_mode = 2
+
+[node name="VersionSelect" type="GridContainer" parent="All"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Version" parent="All/VersionSelect" instance=ExtResource("2_qtu10")]
+layout_mode = 2
+
+[node name="VersionsSettingsWindow" type="VBoxContainer" parent="All"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="RichTextLabel" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+bbcode_enabled = true
+text = " "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VersionsLabel" type="RichTextLabel" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Engine Versions"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VersionsPathBase" type="HBoxContainer" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/VersionsSettingsWindow/VersionsPathBase"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "Where to look for, or download the installed versions"
+mouse_filter = 0
+text = "Path"
+
+[node name="LineEdit" type="LineEdit" parent="All/VersionsSettingsWindow/VersionsPathBase"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionsPathRegex" type="HBoxContainer" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/VersionsSettingsWindow/VersionsPathRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for finding executables"
+mouse_filter = 0
+text = "Path Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/VersionsSettingsWindow/VersionsPathRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionsNameRegex" type="HBoxContainer" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/VersionsSettingsWindow/VersionsNameRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for extracting only the display name"
+mouse_filter = 0
+text = "Name Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/VersionsSettingsWindow/VersionsNameRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionsVersionRegex" type="HBoxContainer" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/VersionsSettingsWindow/VersionsVersionRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for finding the correct version"
+mouse_filter = 0
+text = "Version Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/VersionsSettingsWindow/VersionsVersionRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionsPlatformRegex" type="HBoxContainer" parent="All/VersionsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/VersionsSettingsWindow/VersionsPlatformRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for finding the correct platform"
+mouse_filter = 0
+text = "Platform Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/VersionsSettingsWindow/VersionsPlatformRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProjectsSettingsWindow" type="VBoxContainer" parent="All"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="RichTextLabel" parent="All/ProjectsSettingsWindow"]
+layout_mode = 2
+bbcode_enabled = true
+text = " "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProjectsLabel" type="RichTextLabel" parent="All/ProjectsSettingsWindow"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Projects"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProjectsPathBase" type="HBoxContainer" parent="All/ProjectsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/ProjectsSettingsWindow/ProjectsPathBase"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "Where to look for, or dreate projects"
+mouse_filter = 0
+text = "Path"
+
+[node name="LineEdit" type="LineEdit" parent="All/ProjectsSettingsWindow/ProjectsPathBase"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProjectsRegex" type="HBoxContainer" parent="All/ProjectsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/ProjectsSettingsWindow/ProjectsRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for matching projects"
+mouse_filter = 0
+text = "Path Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/ProjectsSettingsWindow/ProjectsRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProjectsNameRegex" type="HBoxContainer" parent="All/ProjectsSettingsWindow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="All/ProjectsSettingsWindow/ProjectsNameRegex"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "What \"Regular Expression\" to use for extracting only the display name"
+mouse_filter = 0
+text = "Name Regex"
+
+[node name="LineEdit" type="LineEdit" parent="All/ProjectsSettingsWindow/ProjectsNameRegex"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Details" type="HBoxContainer" parent="All"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Icon" type="TextureRect" parent="All/Details"]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Description" type="Button" parent="All/Details"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+button_mask = 0
+flat = true
+
+[node name="Preview" type="TextureRect" parent="All/Details"]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+expand_mode = 1
+
+[node name="DataBar" type="HBoxContainer" parent="All"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="FileName" type="Button" parent="All/DataBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Version" type="Button" parent="All/DataBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " "
+
+[node name="Button3" type="Button" parent="All/DataBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DataBarE" type="HBoxContainer" parent="All"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Button" type="Button" parent="All/DataBarE"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = " "
